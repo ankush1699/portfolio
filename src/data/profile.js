@@ -85,7 +85,7 @@ export const education = [
     degree: 'M.S. Computer Engineering',
     school: 'Virginia Tech',
     period: 'Aug 2024 to May 2026',
-    detail: 'GPA 3.78/4.0 · Reinforcement Learning, Deep Learning, Machine Learning, Computer Vision, Information Security, Large-Scale Software Development, Brain-inspired Computer Architecture',
+    detail: 'GPA 3.78/4.0 · Concentration: Software and Machine Intelligence · Reinforcement Learning, Deep Learning, Machine Learning, Computer Vision, Information Security, Large-Scale Software Development, Brain-inspired Computer Architecture',
   },
   {
     degree: 'B.E. Computer Science & Engineering',
