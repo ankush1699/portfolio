@@ -62,7 +62,7 @@ const Contact = () => {
           >
             <h1 className="page-title">Get In Touch</h1>
             <p className="page-subtitle">
-              I'd love to hear from you. Let's start a conversation about your next project.
+              I'd love to hear from you. Looking for full-time software engineering roles where full-stack meets AI.
             </p>
           </motion.div>
         </div>
@@ -79,7 +79,7 @@ const Contact = () => {
             >
               <h2 className="contact-info-title">Let's Chat</h2>
               <p className="contact-info-description">
-                I'm always interested in new projects, collaborations, and opportunities. 
+                If your team is hiring, or you know someone who is, I'd be glad to connect.
                 Feel free to reach out via email or connect on LinkedIn.
               </p>
 

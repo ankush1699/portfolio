@@ -62,6 +62,24 @@ class Card:
         print('wrote', path)
 
 
+# 0. OPT Compass
+c = Card()
+bw, bh, xs, y1, y2 = 330, 170, (60, 435, 810), 60, 300
+c.box(xs[0], y1, bw, bh, 'Question', ('F-1 and OPT', 'questions'))
+c.box(xs[1], y1, bw, bh, 'Retrieval', ('pgvector, local', 'embeddings, reranker'), strong=True)
+c.box(xs[2], y1, bw, bh, 'Cited answer', ('A source for each', 'claim, or a refusal'))
+c.box(xs[0], y2, bw, bh, 'Gateway', ('FastAPI and', 'an MCP server'))
+c.box(xs[1], y2, bw, bh, 'Regulations', ('8 CFR 214.2(f) and', 'the STEM OPT rule'))
+c.box(xs[2], y2, bw, bh, 'LangGraph agent', ('Plan, research,', 'synthesize'))
+c.arrow(xs[0] + bw + 4, y1 + bh / 2, xs[1] - 6, y1 + bh / 2)
+c.arrow(xs[1] + bw + 4, y1 + bh / 2, xs[2] - 6, y1 + bh / 2)
+c.arrow(xs[0] + bw / 2, y2 - 4, xs[0] + bw / 2, y1 + bh + 6)
+c.arrow(xs[1] + bw / 2, y2 - 4, xs[1] + bw / 2, y1 + bh + 6)
+c.arrow(xs[2] + bw / 2, y2 - 4, xs[2] + bw / 2, y1 + bh + 6)
+c.text(60, 520, 'Answers only from the regulations, with a source for each claim.', NOTE, INK)
+c.text(60, 562, 'Measured on small hand-built eval sets.', NOTE, MUTED)
+c.save('public/covers/opt-compass.png')
+
 # 1. Job Search & Resume Pipeline
 c = Card()
 bw, bh, xs, y1, y2 = 330, 170, (60, 435, 810), 60, 300

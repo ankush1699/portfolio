@@ -143,6 +143,7 @@ const Home = () => {
                       ))}
                     </div>
                   )}
+                  {p.metricsNote && <p className="work-metrics-note">{p.metricsNote}</p>}
                 </div>
                 <div className="work-cover"><ProjectCover project={p} /></div>
                 <span className="work-arrow"><FiArrowUpRight /></span>

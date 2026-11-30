@@ -446,3 +446,9 @@
     padding: var(--space-16) 0;
   }
 }
+
+.work-metrics-note {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-light);
+}

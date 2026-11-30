@@ -6,7 +6,7 @@ const Logo = ({ className = '' }) => (
       alt="Ankush Chaudhary"
       className="logo-lockup-name"
     />
-    <span className="logo-lockup-role">Full Stack Software Engineer (AI)</span>
+    <span className="logo-lockup-role">Software Engineer, AI</span>
   </span>
 )
 

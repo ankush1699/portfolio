@@ -4,19 +4,52 @@
 
 const allProjects = [
   {
+    slug: 'opt-compass',
+    title: 'OPT Compass',
+    oneLiner: 'A RAG assistant that answers F-1 and OPT questions only from federal regulations (8 CFR 214.2(f) and the 2016 STEM OPT rule). It cites a source for each claim and refuses when the sources don’t cover the question.',
+    role: 'Solo Project',
+    period: 'Oct 2026 to Present',
+    description: 'A RAG assistant over 8 CFR 214.2(f) and the 2016 STEM OPT rule. Retrieval uses pgvector, local embeddings and a cross-encoder reranker. Every claim in an answer cites a source, and when the sources do not cover a question the assistant says so instead of guessing. It is served through a FastAPI gateway and an MCP server, and it is deployed on AWS.',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'LangGraph', 'MCP', 'Docker', 'AWS'],
+    outcomes: [
+      'Retrieval with pgvector, local embeddings and a cross-encoder reranker.',
+      'LangGraph agent for multi-part questions (plan, research, synthesize, refusal path, step limit).',
+      'FastAPI gateway with API-key auth, rate limits, SSE streaming and abuse guards, plus an MCP server with 3 tools, 2 of them used from Claude Code. Covered by 144 tests.',
+      'GitHub Actions CI fails the build if retrieval quality drops. Deployed on AWS (EC2 behind CloudFront, Docker Compose) with AWS CLI create and teardown scripts.'
+    ],
+    metrics: [
+      'hit@6: 0.96 on 28 dev questions, 0.91 on 11 held-out',
+      '8 of 8 unanswerable questions refused, 1 false refusal in 28',
+      'Agent found 17 of 21 required parts vs 13 for single-shot retrieval'
+    ],
+    metricsNote: 'Measured on small hand-built eval sets.',
+    repo: 'https://github.com/ankush1699/OPT-Compass',
+    demo: null,
+    cover: 'covers/opt-compass.png',
+    coverAlt: 'Diagram: a question goes to retrieval over the regulations and comes back as a cited answer or a refusal, served through a FastAPI gateway and a LangGraph agent.',
+    date: '2026-10-01',
+    category: 'AI',
+    problem: 'Answers to F-1 and OPT questions often come from forum posts, and a confident wrong answer is costly. The goal was an assistant that answers only from the regulations, cites them, and says so when they do not cover the question.',
+    approach: 'Ingest the text of 8 CFR 214.2(f) and the 2016 STEM OPT rule from the eCFR and Federal Register APIs, split it into small chunks, and store the chunks with local embeddings in pgvector. A cross-encoder reranker re-scores the candidates, and the prompt labels each source as regulation or commentary. A LangGraph agent splits multi-part questions, researches each part, and refuses legal-advice and out-of-scope requests before any retrieval. A FastAPI gateway adds API-key auth, rate limits and streaming, and an MCP server exposes three tools. GitHub Actions runs the tests and a retrieval-quality gate, and Docker Compose runs the stack on AWS.',
+    results: 'On small hand-built eval sets, the right passage was in the top 6 for 0.96 of 28 dev questions and 0.91 of 11 held-out questions. All 8 unanswerable questions were refused, with 1 false refusal in 28 answerable ones. On 10 multi-part test questions the agent retrieved 17 of 21 required parts, against 13 for single-shot retrieval. The sets are small and the dev set was used for tuning, so these are baselines and not a general quality claim.',
+    improvements: ['Judge the agent’s answers for faithfulness', 'Fix the case where old commentary beats the current regulation', 'Run the AWS teardown for real and measure the cost']
+  },
+  {
     slug: 'job-search-resume-pipeline',
     title: 'Job Search & Resume Pipeline',
-    oneLiner: 'A LangGraph pipeline that scores job postings against my profile and writes a tailored resume and cover letter for the good fits. Claude Haiku 4.5 handles keyword extraction, strategy, editing and fit scoring first. If it is unavailable or limited, the pipeline falls back to Groq, then local Ollama. Claude Sonnet 4.6 writes the final text.',
+    oneLiner: 'A 6-node LangGraph pipeline that scores job postings against my profile and writes a tailored resume and cover letter for the good fits. Claude Haiku 4.5 handles keyword extraction, strategy, editing and fit scoring first. If it is unavailable or limited, the pipeline falls back to Groq, then local Ollama. Claude Sonnet 4.6 writes the final text.',
     role: 'Solo Project',
     period: 'Mar 2026 to ongoing',
-    description: 'An end-to-end job search system with three ways in: an automated scraper (LinkedIn, Indeed, Dice, Google Jobs and company career pages), a paste-a-job-description mode, and a Playwright form-filler that stops before submit. Every posting passes a "should-apply" check first: red-flag rules for visa and clearance wording, then a cache, then a fit score from an LLM. Claude Haiku 4.5 handles keyword extraction, strategy, editing and fit scoring first. If it is unavailable or limited, the pipeline falls back to Groq, then local Ollama. Claude Sonnet 4.6 writes the final resume and cover letter text. A Jinja2 and LaTeX pipeline turns it into a print-ready PDF.',
+    description: 'A 6-node LangGraph pipeline inside an end-to-end job search system with three ways in: an automated scraper (LinkedIn, Indeed, Dice, Google Jobs and company career pages), a paste-a-job-description mode, and a Playwright form-filler that stops before submit. Every posting passes a "should-apply" check first: red-flag rules for visa and clearance wording, then a cache, then a fit score from an LLM. Claude Haiku 4.5 handles keyword extraction, strategy, editing and fit scoring first. If it is unavailable or limited, the pipeline falls back to Groq, then local Ollama. Claude Sonnet 4.6 writes the final resume and cover letter text. A Jinja2 and LaTeX pipeline turns it into a print-ready PDF.',
     stack: ['Python', 'LangGraph', 'LangChain', 'Anthropic API', 'Groq', 'Ollama', 'Playwright', 'SerpApi', 'LaTeX', 'Pydantic'],
     outcomes: [
       'Red-flag rules, a cache and a fit score filter out bad matches before any writing starts, and a posting is never scored twice',
       'Claude Haiku 4.5 handles scoring, keyword extraction, strategy and editing, with Groq and then local Ollama as fallbacks, and Claude Sonnet 4.6 writes only the final text',
-      'Checks make sure every metric and technology claim in a generated bullet matches my own data'
+      'Guardrails check every generated bullet against my original resume, so nothing is invented',
+      'Used on 500+ real job postings to produce 100+ tailored resumes',
+      'Measured an open-weight model contradicting its own labels and scores on over a third of 218 scored postings, then added consistency checks, a corrective re-ask and a provider fallback'
     ],
-    metrics: ['About 9 cents per tailored application', 'Under 1 cent to score a posting', '3 entry modes, 1 engine'],
+    metrics: ['About 9 cents per tailored application', 'Under 1 cent to score a posting', '500+ postings, 100+ tailored resumes'],
     repo: 'https://github.com/ankush1699/job-search-resume-pipeline',
     demo: null,
     cover: 'covers/job-search-resume-pipeline.png',
@@ -25,7 +58,7 @@ const allProjects = [
     category: 'AI',
     problem: 'Tailoring a resume for each application takes hours, and simple LLM automation wastes money tailoring resumes for jobs not worth applying to: visa red flags, wrong seniority, wrong stack.',
     approach: 'Built the pipeline around an early exit: red-flag rules (free), then a cache of past verdicts (free), then a fit score from Claude Haiku 4.5, with Groq and then local Ollama as fallbacks when it is unavailable or limited. Postings that pass go through keyword extraction, strategy and editing on Haiku, and a Claude Sonnet 4.6 writer for the final text. Python checks compare every metric and technology claim with my own data before an editing pass that only runs when something is flagged. The autofill mode fills application forms and hands control back before submit, with no CAPTCHA bypass and no bot-detection evasion.',
-    results: 'A tailored application costs about 9 cents, and scoring a posting costs under 1 cent. Red-flag rules and a cache run before any model call. The same engine serves the scraper, manual and autofill modes, and no posting is processed twice.',
+    results: 'A tailored application costs about 9 cents, and scoring a posting costs under 1 cent. The pipeline has been used on 500+ real job postings to produce 100+ tailored resumes. Red-flag rules and a cache run before any model call. The same engine serves the scraper, manual and autofill modes, and no posting is processed twice.',
     improvements: ['FastAPI + web dashboard on Fly.io', 'Application outcome tracking to tune the scoring', 'Typst instead of LaTeX for lighter deploys']
   },
   {
@@ -34,7 +67,7 @@ const allProjects = [
     oneLiner: 'A login that checks a password without ever sending it to the server, using zero-knowledge proofs.',
     role: 'Team of 2',
     period: 'Jan 2025 to May 2025',
-    description: 'A login system that proves a user knows their password without the password ever leaving the browser. The browser builds a proof with SnarkJS from a Circom circuit that uses Poseidon hashing, and a Node.js and Express server verifies the proof. The frontend is a React app.',
+    description: 'A login system that proves a user knows their password without the password ever leaving the browser. I wrote the proof circuit in Circom, generated proofs in the browser with SnarkJS and React, and verified them on a Node.js server. The circuit uses Poseidon hashing, and the server is Node.js with Express.',
     stack: ['Circom', 'SnarkJS', 'Poseidon hash', 'Node.js', 'React'],
     outcomes: [
       'The server verifies a proof and never sees the plaintext password',
@@ -59,7 +92,7 @@ const allProjects = [
     oneLiner: 'Fine-tunes BERT separately for sentiment and for named entity recognition, then merges the two task vectors into one model.',
     role: 'Team of 2',
     period: 'Jan 2025 to May 2025',
-    description: 'A multi-task NLP project built on BERT with PyTorch and Hugging Face Transformers. I fine-tuned the model separately on SST-2 sentiment and on CoNLL-2003 named entity recognition, extracted a task vector from each, and merged them into a single 110M-parameter model.',
+    description: 'A multi-task NLP project built on BERT with PyTorch and Hugging Face Transformers. I fine-tuned the model separately on SST-2 sentiment and on CoNLL-2003 named entity recognition, extracted a task vector from each, and merged them into a single 110M-parameter model with scaled averaging and no joint training.',
     stack: ['Python', 'PyTorch', 'Hugging Face Transformers', 'BERT', 'Jupyter Notebook'],
     outcomes: [
       'Fine-tuned BERT separately on SST-2 sentiment and CoNLL-2003 named entity recognition',

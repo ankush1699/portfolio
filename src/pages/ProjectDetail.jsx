@@ -92,6 +92,7 @@ const ProjectDetail = () => {
                   ))}
                 </div>
               )}
+              {project.metricsNote && <p className="project-metrics-note">{project.metricsNote}</p>}
             </div>
 
             <div className="project-tech-stack">

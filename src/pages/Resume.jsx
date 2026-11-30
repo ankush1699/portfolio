@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import './Resume.css'
@@ -6,7 +7,12 @@ import { personal } from '../data/profile'
 
 const Resume = () => {
   // While personal.resumePdf is null (src/data/profile.js), this page shows a notice instead of a PDF.
-  const resumeUrl = personal.resumePdf ? `${import.meta.env.BASE_URL}${personal.resumePdf}` : null
+  // The first entry in personal.resumes is the default (the AI Engineering version).
+  const versions = personal.resumePdf ? personal.resumes || [] : []
+  const [versionId, setVersionId] = useState(versions[0]?.id)
+  const current = versions.find((v) => v.id === versionId) || versions[0]
+  const file = current ? current.file : personal.resumePdf
+  const resumeUrl = file ? `${import.meta.env.BASE_URL}${file}` : null
 
   return (
     <div className="resume-page">
@@ -34,6 +40,22 @@ const Resume = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.3 }}
             >
+              {versions.length > 1 && (
+                <div className="resume-versions" role="group" aria-label="Choose a résumé version">
+                  {versions.map((v) => (
+                    <button
+                      key={v.id}
+                      type="button"
+                      className={`btn ${v.id === current.id ? 'btn-primary' : 'btn-secondary'}`}
+                      aria-pressed={v.id === current.id}
+                      onClick={() => setVersionId(v.id)}
+                    >
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               <div className="resume-actions">
                 <a href={resumeUrl} download className="btn btn-primary">
                   <FiDownload /> Download Resume

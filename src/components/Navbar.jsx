@@ -36,7 +36,7 @@ const Navbar = ({ scrollY }) => {
   return (
     <nav className={`navbar ${scrollY > 60 ? 'scrolled' : ''}`}>
       <div className="nav-container">
-        <Link to="/" className="nav-logo" onClick={handleLogoClick} aria-label="Ankush Chaudhary, Full Stack Software Engineer (AI), home">
+        <Link to="/" className="nav-logo" onClick={handleLogoClick} aria-label="Ankush Chaudhary, Software Engineer, AI, home">
           <Logo className="nav-logo-lockup" />
         </Link>
         <div className={`nav-menu ${isOpen ? 'active' : ''}`}>

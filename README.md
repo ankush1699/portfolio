@@ -55,14 +55,16 @@ public/                 Everything the site serves as-is
 design-assets/
   logo/                 Logo source files
   make-covers.py        Draws the project thumbnails (see below)
+  make-og-image.py      Draws the link preview image (public/og-image.png) from the text in profile.js
   originals/            Local only, not in git: full-size photos, resume drafts, the raw font pack
 ```
 
 ## Common edits
 
-- **Resume:** put the PDF in `public/` and set `resumePdf` in `src/data/profile.js` to its filename (now
-  `Ankush_Chaudhary_Resume.pdf`). To replace it, overwrite the file. Set `resumePdf` to `null` to show a
-  "Résumé coming soon" placeholder instead.
+- **Resume:** two PDFs live in `public/`: `Ankush_Chaudhary_Resume_AI.pdf` (AI Engineering, the default) and
+  `Ankush_Chaudhary_Resume.pdf` (Full-Stack). They are listed in `resumes` in `src/data/profile.js`; the
+  Resume page lets visitors switch between them, and the home page buttons use the first one. To replace a
+  PDF, overwrite the file. Set `resumePdf` to `null` to show a "Résumé coming soon" placeholder instead.
 - **Add a project:** add an entry to `src/data/projects.js` (copy an existing one). The list order is the display order.
   - Thumbnail: add a diagram to `design-assets/make-covers.py`, run `python3 design-assets/make-covers.py`
     (needs Pillow and the macOS Avenir Next font), and set `cover` to the new file. Or drop in your own 1200 x 627 image.
