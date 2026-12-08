@@ -4,7 +4,7 @@
 
 export const personal = {
   name: 'Ankush Chaudhary',
-  role: 'Software Engineer, AI · Python, LangGraph, RAG, Java, Spring Boot',
+  role: 'Software Engineer, AI · Python, LangGraph, RAG, Java, Spring Boot, Angular',
   tagline: 'Full-stack engineer who spent nearly four years shipping a life-insurance app for a UK client. Now I build AI systems in Python.',
   taglineHighlights: ['life-insurance app', 'AI systems in Python'],
   location: 'Chicago, IL',
@@ -14,10 +14,11 @@ export const personal = {
   // Files in public/ that the Resume page and the home page buttons open and download.
   // The first one is the default. Set resumePdf to null to show the "coming soon" placeholder.
   resumes: [
+    { id: 'software', label: 'Software Engineering', file: 'Ankush_Chaudhary_Resume.pdf' },
     { id: 'ai', label: 'AI Engineering', file: 'Ankush_Chaudhary_Resume_AI.pdf' },
-    { id: 'fullstack', label: 'Full-Stack', file: 'Ankush_Chaudhary_Resume.pdf' },
+    { id: 'frontend', label: 'Frontend', file: 'Ankush_Chaudhary_Resume_FRONTEND.pdf' },
   ],
-  resumePdf: 'Ankush_Chaudhary_Resume_AI.pdf',
+  resumePdf: 'Ankush_Chaudhary_Resume.pdf',
 }
 
 export const experience = [
@@ -26,9 +27,9 @@ export const experience = [
     company: 'Handshake AI',
     period: 'Oct 2025 to Nov 2025',
     location: 'Remote',
-    summary: 'Part-time fellowship red-teaming large language models.',
+    summary: 'Part-time fellowship red-teaming large language models on algorithm and math problems.',
     bullets: [
-      'Red-teamed large language models by writing prompts designed to make them fail on algorithm and math problems.',
+      'Evaluated LLMs by writing red-team prompts designed to make them fail on algorithm and math problems.',
       'Documented each failure with the prompt, the model’s answer and what was wrong.',
     ],
     tech: ['Prompt engineering', 'Adversarial testing'],
@@ -51,12 +52,11 @@ export const experience = [
     location: 'Richmond, VA',
     summary: 'Owned the web platform from requirements to launch in 3 months.',
     bullets: [
-      'Owned the web app from CEO requirements through Figma design, development, testing and launch in 3 months, built on WordPress with custom HTML and CSS.',
-      'Made the technical decisions and built Make.com workflows that send form entries to spreadsheets for executive reports.',
-      'Mentored a junior engineer and set up Google Analytics.',
-      'Reached Lighthouse scores of 91 for accessibility and 92 for SEO.',
+      'Owned the organization’s web app from CEO requirements through Figma design, development, testing and launch in 3 months; led the technical decisions and mentored a junior engineer.',
+      'Reached Lighthouse scores of 91 for accessibility and 92 for SEO, set up Google Analytics, and monitored the live site and fixed bugs after launch.',
+      'Built Make.com workflows feeding form entries into spreadsheets for executive reports, and helped set up Jira, Slack and Excel tracking for the team.',
     ],
-    tech: ['WordPress', 'Custom CSS/HTML', 'Google Analytics', 'Make.com', 'Figma'],
+    tech: ['Figma', 'Make.com', 'Google Analytics', 'Lighthouse', 'Custom CSS/HTML'],
   },
   {
     title: 'System Engineer',
@@ -66,17 +66,18 @@ export const experience = [
     summary:
       'Core frontend developer on a UK life-insurance mobile app with 10K+ active users, working from India for a UK client.',
     bullets: [
-      'Shipped features for a UK client’s life-insurance mobile app, working from India as a core frontend developer (Angular, Ionic, TypeScript). The app has 10K+ active users in a regulated industry.',
-      'Took over releases for about a month when the tech lead was away, led the team through releases and the yearly security audit, and fixed its two low-priority findings (rooted or jailbroken iOS devices, cookies).',
-      'Traced user-reported production issues through server logs and fixed them in real time during releases.',
-      'Led a frontend team of 4 engineers through final-year delivery with code reviews, pair programming and onboarding docs.',
-      'Designed a reusable full-stack framework (project layout, login setup and shared UI components) that 2 more client teams adopted.',
-      'Wrote Java Spring Boot endpoints for the mobile app (JWT login, MongoDB) and co-built daily reporting that logged page visits, time spent, actions and errors for thousands of daily users into a 10 to 15 sheet Excel report.',
-      'Integrated 30+ REST APIs into the Angular app and tested them in Postman, with JWT login, route guards and session handling.',
-      'Automated Android (APK) and iOS (IPA) builds with GitLab CI and Jenkins, so every build runs the same steps and finishes in 5 to 7 minutes, replacing manual builds that sometimes missed steps.',
-      'Earned 8 TCS awards (Star of the Month, Star of the Quarter, Star Team, 5 On the Spot) for owning releases.',
+      'Built features for a UK client’s life-insurance mobile app (10K+ active users, regulated industry), working from India as a core frontend developer in Angular, Ionic, Capacitor and TypeScript, using RxJS, NgRx, reactive forms and lazy-loaded modules.',
+      'Wrote Java Spring Boot REST endpoints for the mobile app (JWT login, MongoDB) and added mobile-only fields, switched by a request header, to APIs shared with the web platform.',
+      'Integrated 30+ REST APIs into the Angular app with JWT login, route guards, HTTP interceptors and session management, and tested them in Postman.',
+      'Designed a reusable app framework (project layout, login setup, shared UI components) that 2 more client teams adopted.',
+      'Led a frontend team of 4 in the final year through code reviews, pair programming and onboarding docs.',
+      'Stepped in as release owner while the tech lead was away; led the team through releases and the yearly security audit and fixed both findings (rooted or jailbroken devices, cookies).',
+      'Automated Android (APK) and iOS (IPA) builds with GitLab CI and Jenkins: every build runs the same steps in 5 to 7 minutes, replacing manual builds that sometimes missed steps.',
+      'Co-built daily usage and error reporting for thousands of daily users (MongoDB, later MySQL queries) and used it with server logs to find, reproduce and fix crashes, including live during releases.',
+      'Wrote Jasmine and Karma unit tests and built screens to responsive design guidelines.',
+      'Earned 8 TCS awards, including Star of the Month, Star of the Quarter and Star Team.',
     ],
-    tech: ['Angular', 'Ionic', 'TypeScript', 'Spring Boot', 'Java', 'MongoDB', 'JWT', 'GitLab CI', 'Jenkins', 'Postman'],
+    tech: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'HTTP interceptors', 'Ionic', 'Capacitor', 'Java', 'Spring Boot', 'MongoDB', 'JWT', 'GitLab CI', 'Jenkins', 'Jasmine', 'Karma'],
   },
 ]
 
@@ -96,13 +97,13 @@ export const education = [
 ]
 
 export const skills = {
-  Languages: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
-  'Frontend & Mobile': ['Angular', 'React', 'Ionic', 'HTML5', 'CSS3'],
-  Backend: ['FastAPI', 'Spring Boot', 'Node.js', 'REST APIs', 'JWT Auth'],
+  Languages: ['Python', 'Java', 'TypeScript', 'JavaScript', 'SQL'],
+  'Frontend & Mobile': ['Angular', 'RxJS', 'NgRx', 'Ionic', 'Capacitor', 'React', 'HTML5', 'CSS3'],
+  Backend: ['Spring Boot', 'FastAPI', 'Node.js', 'REST APIs', 'JWT Auth', 'SSE Streaming'],
   'AI / ML': ['RAG', 'LangGraph', 'MCP', 'Embeddings', 'Reranking', 'LLM Evaluation', 'Prompt Engineering', 'Anthropic API', 'LangChain', 'Hugging Face', 'PyTorch', 'BERT'],
   DevOps: ['AWS (EC2, CloudFront)', 'Docker', 'Docker Compose', 'GitHub Actions', 'GitLab CI', 'Jenkins', 'CI/CD'],
   Databases: ['PostgreSQL', 'pgvector', 'MongoDB', 'MySQL'],
-  'Testing & Tools': ['Pytest', 'JUnit', 'Jasmine', 'Karma', 'Git', 'Postman', 'Figma'],
+  'Testing & Tools': ['pytest', 'Jasmine', 'Karma', 'Git', 'Postman', 'Figma', 'Lighthouse'],
 }
 
 // Headline numbers for the home page. Each one comes from the experience entries above,
@@ -110,11 +111,11 @@ export const skills = {
 export const stats = [
   { value: '10K+', label: 'active users on the UK life-insurance mobile app I helped build as a core frontend developer' },
   { value: '4', label: 'engineers on the frontend team I led in the final year' },
-  { value: '500+', label: 'real job postings run through my resume pipeline, producing 100+ tailored resumes' },
+  { value: '500+', label: 'real job postings run through my LangGraph pipeline, producing 100+ tailored resumes' },
   { value: '8/8', label: 'unanswerable questions correctly refused by OPT Compass, my cited RAG assistant (small hand-built test set)' },
 ]
 
 export const coreStack = [
-  'Python', 'Java', 'TypeScript', 'FastAPI', 'Spring Boot', 'Angular', 'LangGraph',
+  'Python', 'Java', 'TypeScript', 'FastAPI', 'Spring Boot', 'Angular', 'RxJS', 'LangGraph',
   'RAG', 'pgvector', 'MCP', 'PostgreSQL', 'AWS', 'Docker',
 ]

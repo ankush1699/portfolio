@@ -20,7 +20,8 @@ const allProjects = [
     metrics: [
       'hit@6: 0.96 on 28 dev questions, 0.91 on 11 held-out',
       '8 of 8 unanswerable questions refused, 1 false refusal in 28',
-      'Agent found 17 of 21 required parts vs 13 for single-shot retrieval'
+      'Agent found 17 of 21 required parts vs 13 for single-shot retrieval',
+      'FastAPI gateway, MCP server, 144 tests, CI that fails if retrieval quality drops'
     ],
     metricsNote: 'Measured on small hand-built eval sets.',
     repo: 'https://github.com/ankush1699/OPT-Compass',
@@ -37,7 +38,7 @@ const allProjects = [
   {
     slug: 'job-search-resume-pipeline',
     title: 'Job Search & Resume Pipeline',
-    oneLiner: 'A 6-node LangGraph pipeline that scores job postings against my profile and writes a tailored resume and cover letter for the good fits. Claude Haiku 4.5 handles keyword extraction, strategy, editing and fit scoring first. If it is unavailable or limited, the pipeline falls back to Groq, then local Ollama. Claude Sonnet 4.6 writes the final text.',
+    oneLiner: 'A 6-node LangGraph pipeline that scores job postings against my profile and writes a tailored resume and cover letter for the good fits. Free checks run first, then Claude Haiku 4.5, with Groq and local Ollama as fallbacks; Claude Sonnet 4.6 writes the final text. Every generated claim is checked against my own data.',
     role: 'Solo Project',
     period: 'Mar 2026 to ongoing',
     description: 'A 6-node LangGraph pipeline inside an end-to-end job search system with three ways in: an automated scraper (LinkedIn, Indeed, Dice, Google Jobs and company career pages), a paste-a-job-description mode, and a Playwright form-filler that stops before submit. Every posting passes a "should-apply" check first: red-flag rules for visa and clearance wording, then a cache, then a fit score from an LLM. Claude Haiku 4.5 handles keyword extraction, strategy, editing and fit scoring first. If it is unavailable or limited, the pipeline falls back to Groq, then local Ollama. Claude Sonnet 4.6 writes the final resume and cover letter text. A Jinja2 and LaTeX pipeline turns it into a print-ready PDF.',
@@ -49,7 +50,7 @@ const allProjects = [
       'Used on 500+ real job postings to produce 100+ tailored resumes',
       'Measured an open-weight model contradicting its own labels and scores on over a third of 218 scored postings, then added consistency checks, a corrective re-ask and a provider fallback'
     ],
-    metrics: ['About 9 cents per tailored application', 'Under 1 cent to score a posting', '500+ postings, 100+ tailored resumes'],
+    metrics: ['About 9 cents per tailored resume and cover letter', 'Under 1 cent to score a posting', '500+ postings, 100+ tailored resumes'],
     repo: 'https://github.com/ankush1699/job-search-resume-pipeline',
     demo: null,
     cover: 'covers/job-search-resume-pipeline.png',
@@ -64,7 +65,7 @@ const allProjects = [
   {
     slug: 'zero-knowledge-password-authentication',
     title: 'Zero-Knowledge Password Authentication',
-    oneLiner: 'A login that checks a password without ever sending it to the server, using zero-knowledge proofs.',
+    oneLiner: 'A login that checks a password without ever sending it to the server. The browser generates a zero-knowledge proof with Circom, SnarkJS and React, and a Node.js server verifies it.',
     role: 'Team of 2',
     period: 'Jan 2025 to May 2025',
     description: 'A login system that proves a user knows their password without the password ever leaving the browser. I wrote the proof circuit in Circom, generated proofs in the browser with SnarkJS and React, and verified them on a Node.js server. The circuit uses Poseidon hashing, and the server is Node.js with Express.',
@@ -97,12 +98,9 @@ const allProjects = [
     outcomes: [
       'Fine-tuned BERT separately on SST-2 sentiment and CoNLL-2003 named entity recognition',
       'Extracted a task vector from each fine-tuned model and merged them into one model',
-      'Evaluated the merged model on both tasks and compared it with the single-task models'
+      'Evaluated the merged model on both tasks'
     ],
-    metrics: [
-      'SST-2: merged 87% accuracy, 88% F1 (single-task 92%, 93%)',
-      'CoNLL-2003 NER: merged 75% precision, 73% recall, 74% F1 (single-task 88%, 90%, 89%)'
-    ],
+    metrics: [],
     repo: 'https://github.com/ankush1699/Efficient-Multi-Task-NLP-with-Task-Vector-Composition',
     demo: null,
     cover: 'covers/efficient-multitask-nlp-task-vector-composition.png',
@@ -111,13 +109,13 @@ const allProjects = [
     category: 'ML',
     problem: 'Training and running a separate model for each NLP task adds cost. The question was whether one model could carry both a sentiment task and a named entity task.',
     approach: 'Fine-tuned BERT on each task, took the difference between the fine-tuned and the original weights as a task vector, and merged the two vectors. Then applied the merged vector to the base model and evaluated it on both tasks.',
-    results: 'On SST-2 the merged model reached 87% accuracy and 88% F1, against 92% and 93% for the single-task model. On CoNLL-2003 NER it reached 75% precision, 73% recall and 74% F1, against 88%, 90% and 89% for the single-task model. The merged model trades some accuracy for being one model instead of two. The repository holds the full pipeline as notebooks.',
+    results: 'The repository holds the fine-tuning, merging and evaluation steps as notebooks.',
     improvements: ['Add more tasks (for example question answering)', 'Better balance between the tasks', 'Quantization for a smaller model']
   },
   {
     slug: 'personal-budget-management-pyqt6',
     title: 'Personal Budget Management System',
-    oneLiner: 'A desktop app that reads bank statements, sorts the spending into categories, and shows where the money goes.',
+    oneLiner: 'A desktop app that reads bank statements, sorts the spending into categories, and shows where the money goes. Built by a team of 4 with Python, PyQt6 and MongoDB.',
     role: 'Team of 4',
     period: 'Aug 2025 to Dec 2025',
     description: 'A desktop app for tracking personal spending. You create an account, upload bank statements, and the app sorts the transactions into categories and shows the spending in charts. It is written in Python with a PyQt6 interface and stores its data in MongoDB.',

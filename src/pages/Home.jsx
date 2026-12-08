@@ -204,7 +204,7 @@ const Home = () => {
       <section className="closing">
         <div className="section-container">
           <motion.div {...fadeUp}>
-            <h2 className="closing-title">Currently interviewing for software &amp; AI engineering roles.</h2>
+            <h2 className="closing-title">Currently interviewing for software and AI engineering roles.</h2>
             <div className="closing-actions">
               <a href={`mailto:${personal.email}`} className="btn btn-primary btn-large">Get in touch</a>
               <ResumeButton className="btn btn-large">Download résumé</ResumeButton>

@@ -61,10 +61,14 @@ design-assets/
 
 ## Common edits
 
-- **Resume:** two PDFs live in `public/`: `Ankush_Chaudhary_Resume_AI.pdf` (AI Engineering, the default) and
-  `Ankush_Chaudhary_Resume.pdf` (Full-Stack). They are listed in `resumes` in `src/data/profile.js`; the
-  Resume page lets visitors switch between them, and the home page buttons use the first one. To replace a
-  PDF, overwrite the file. Set `resumePdf` to `null` to show a "Résumé coming soon" placeholder instead.
+- **Resume:** three PDFs live in `public/`: `Ankush_Chaudhary_Resume.pdf` (Software Engineering, the default),
+  `Ankush_Chaudhary_Resume_AI.pdf` (AI Engineering) and `Ankush_Chaudhary_Resume_FRONTEND.pdf` (Frontend).
+  They are listed in `resumes` in `src/data/profile.js`; the Resume page lets visitors switch between them,
+  and the home page buttons use `resumePdf`. To replace a PDF, overwrite the file. Set `resumePdf` to `null`
+  to show a "Résumé coming soon" placeholder instead.
+- **Direct links:** GitHub Pages has no server-side routing, so `npm run build` also runs
+  `scripts/make-route-pages.mjs`, which writes a copy of `index.html` into each route folder. Add new
+  routes to the list in that script.
 - **Add a project:** add an entry to `src/data/projects.js` (copy an existing one). The list order is the display order.
   - Thumbnail: add a diagram to `design-assets/make-covers.py`, run `python3 design-assets/make-covers.py`
     (needs Pillow and the macOS Avenir Next font), and set `cover` to the new file. Or drop in your own 1200 x 627 image.
